@@ -1,0 +1,98 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --color-canvas: #F4F4FA; /* Soft Bright Lavender-Grey Canvas */
+  --color-surface: #FFFFFF; /* White Cards */
+  --color-primary: #4B0082; /* Deep Purple brand accent */
+  --color-accent: #7C3AED; /* Vibrant Violet accent */
+  --color-border: #D8D8F0; /* Soft Lavender-Slate Border (No more harsh dark borders!) */
+  --color-text: #1E1B4B; /* Midnight Indigo main text */
+  --color-success: #059669;
+  --color-error: #DC2626;
+  --color-lavender-bg: #E6E6FA; /* Light Lavender accent background */
+  --color-muted: #6B7280;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Web3 Card Glow styles inspired by Knit Finance */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out;
+}
+.glow-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glow-card:hover::after {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.15);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Custom smooth scrollbar with rounded edges */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+  border-left: 1px solid var(--color-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-lavender-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Wave animation for Knit Finance like aesthetics */
+@keyframes wave-swing {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+.animate-boat {
+  animation: wave-swing 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+/* Custom background grid for premium depth */
+.grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(124, 90, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 90, 237, 0.03) 1px, transparent 1px);
+}
